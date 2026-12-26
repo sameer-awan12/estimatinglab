@@ -143,7 +143,7 @@
    back-to-top and form messages — ask for
    behavior:'smooth' explicitly in their own scroll calls. */
 html{font-size:15px}
-body{margin:0;font-family:"Public Sans",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;font-size:1rem;overflow-x:hidden;transition:background-color .35s ease,color .35s ease} header.site,.card,.panel,details{transition:background-color .35s ease,border-color .35s ease,color .35s ease,box-shadow .35s ease}
+body{margin:0;font-family:"Public Sans",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;font-size:1rem;overflow-x:hidden;overflow-x:clip;transition:background-color .35s ease,color .35s ease} header.site,.card,.panel,details{transition:background-color .35s ease,border-color .35s ease,color .35s ease,box-shadow .35s ease}
 .grid>*,.calc-grid>*,.why-grid>*,.quote-grid>*,.hero-grid>*{min-width:0}
 h1,h2,h3,h4{font-family:"Archivo",sans-serif;line-height:1.13;margin:0;color:var(--ink);letter-spacing:-.01em}
 img{max-width:100%;display:block}
@@ -164,7 +164,21 @@ section{padding:52px 0}
 /* Header — glass, sticky */
 header.site{position:sticky;top:0;z-index:60;background:var(--header-bg);-webkit-backdrop-filter:blur(16px) saturate(1.5);backdrop-filter:blur(16px) saturate(1.5);border-bottom:1px solid var(--line);box-shadow:0 6px 24px rgba(7,21,39,.07)}
 header.site::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:linear-gradient(90deg,transparent,var(--accent),var(--accent2),transparent);opacity:.65}
-.header-in{display:flex;align-items:center;justify-content:flex-start;gap:16px;padding:11px 4px 10px 4px;position:relative;min-height:48px}
+/* Header row uses the same side padding as .wrap, so the logo sits on
+   the same left line as the page content instead of against the edge. */
+header.site .header-in{display:flex;align-items:center;justify-content:flex-start;gap:16px;padding:11px 28px 10px;position:relative;min-height:48px}
+@media (max-width:700px){header.site .header-in{padding-left:16px;padding-right:16px}}
+@media (max-width:480px){
+  header.site .header-in{gap:8px}
+  header.site .header-actions{gap:6px}
+  header.site .logo{gap:8px}
+  header.site .logo-word{font-size:1.08rem}
+  header.site .head-btn{height:36px}
+  header.site .theme-toggle{width:36px;height:36px;min-height:36px}
+  header.site .menu-btn{width:40px;height:40px;min-height:40px}
+}
+@media (max-width:430px){header.site .head-btn{width:36px}}
+@media (max-width:420px){header.site .header-in{padding-left:14px;padding-right:14px}}
 .logo{position:static;transform:none;margin-right:auto;display:inline-flex;align-items:center;justify-content:flex-start;gap:11px;font-family:"Archivo",sans-serif;font-weight:800;font-size:1.3rem;color:var(--ink);text-decoration:none;white-space:nowrap;line-height:1.1;flex:none}
 /* Brand lockup — square mark on a white tile + HTML wordmark text.
    The tile has a fixed size and a white background in BOTH themes, so the
@@ -225,13 +239,13 @@ nav.main a.nav-quote{display:none}
 .hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(125,211,252,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(125,211,252,.07) 1px,transparent 1px);background-size:46px 46px;-webkit-mask-image:radial-gradient(75% 90% at 50% 40%,#000 30%,transparent 100%);mask-image:radial-gradient(75% 90% at 50% 40%,#000 30%,transparent 100%);pointer-events:none}
 .hero::after{content:"";position:absolute;inset:0;background:radial-gradient(560px 300px at 88% -10%,rgba(34,211,238,.28),transparent 62%),radial-gradient(640px 380px at -8% 112%,rgba(20,184,166,.24),transparent 62%);pointer-events:none}
 .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:0;align-items:stretch;position:relative;z-index:1}
-.hero-text{padding:60px 40px 60px 0}
+.hero-text{padding:44px 40px 40px 0}
 .hero-text .tag{display:inline-flex;align-items:center;gap:8px;background:rgba(45,212,191,.14);border:1px solid rgba(45,212,191,.4);color:#5eead4;font-weight:700;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;padding:7px 14px;border-radius:999px;margin-bottom:20px;font-family:"Archivo",sans-serif}
 .hero-text .tag::before{content:"";width:7px;height:7px;border-radius:50%;background:#2dd4bf;box-shadow:0 0 10px #2dd4bf;flex:none}
 .hero-text h1{color:#fff;font-size:clamp(1.85rem,3.6vw,2.6rem);font-weight:800;margin-bottom:16px}
 .hero-text h1 em{font-style:normal;background:linear-gradient(92deg,#2dd4bf,#22d3ee);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:#2dd4bf}
 .hero-text p{color:#c2d4e4;font-size:1.12rem;margin:0 0 28px;max-width:540px}
-.hero-btns{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:36px}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:26px}
 .hero-btns .btn[style]{background:rgba(255,255,255,.06) !important;border:1.5px solid rgba(255,255,255,.4) !important;box-shadow:none;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .hero-btns .btn[style]:hover{border-color:#2dd4bf !important;background:rgba(45,212,191,.14) !important}
 .hero-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:1fr;gap:12px;max-width:640px}
@@ -250,8 +264,8 @@ nav.main a.nav-quote{display:none}
 .hero-shape.s2{width:64px;height:64px;border-radius:50%;left:41%;bottom:34px;border-color:rgba(45,212,191,.22)}
 .hero-shape.s3{width:80px;height:80px;right:44%;top:26px;border-color:rgba(255,255,255,.13);transform:rotate(-10deg)}
 /* We work with */
-.work-with{background:var(--bg);border-bottom:1px solid var(--line);padding:42px 0 46px}
-.ww-head{display:flex;align-items:flex-end;justify-content:space-between;gap:10px 24px;flex-wrap:wrap;margin-bottom:22px}
+.work-with{background:var(--bg);border-bottom:1px solid var(--line);padding:24px 0 26px}
+.ww-head{display:flex;align-items:flex-end;justify-content:space-between;gap:10px 24px;flex-wrap:wrap;margin-bottom:16px}
 .ww-head h2{font-size:clamp(1.45rem,2.6vw,1.9rem);font-weight:800}
 .ww-head h2 em{font-style:normal;background:linear-gradient(92deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:var(--accent-dark)}
 .ww-head p{color:var(--ink2);margin:0;font-size:.98rem}
@@ -269,7 +283,7 @@ nav.main a.nav-quote{display:none}
 .ww-card span.ww-go i{font-style:normal;transition:transform .25s ease}
 .ww-card:hover span.ww-go i{transform:translateX(4px)}
 @media (max-width:1080px){.ww-grid{grid-template-columns:repeat(3,1fr)}}
-@media (max-width:640px){.work-with{padding:34px 0 36px}.ww-grid{grid-template-columns:repeat(2,1fr)}.ww-card:last-child{grid-column:1/-1}}
+@media (max-width:640px){.work-with{padding:20px 0 22px}.ww-grid{grid-template-columns:repeat(2,1fr)}.ww-card:last-child{grid-column:1/-1}}
 @media (max-width:400px){.ww-grid{grid-template-columns:1fr}.ww-card:last-child{grid-column:auto}}
 @media (prefers-reduced-motion: reduce){.ww-card,.ww-ico,.ww-ico svg,.ww-card span.ww-go i{transition:none}.ww-card:hover{transform:none}.ww-card:hover span.ww-go i{transform:none}}
 /* Cards */
@@ -480,13 +494,6 @@ footer.site a:hover{color:#5eead4;text-decoration:underline;text-underline-offse
 .foot-grid ul{list-style:none;margin:0;padding:0;display:grid;gap:7px;font-size:.95rem;line-height:1.45}
 .foot-brand p{margin:10px 0 10px;max-width:320px;font-size:.95rem;line-height:1.6}
 .foot-brand .foot-area{display:block;margin-top:8px;font-size:.9rem;color:#9fb4c2}
-footer.site a.foot-logo{display:inline-flex;align-items:center;gap:11px;font-family:"Archivo",sans-serif;font-weight:800;font-size:1.38rem;color:#fff;text-decoration:none;line-height:1.1}
-footer.site a.foot-logo:hover{color:#fff;text-decoration:none}
-.foot-logo .logo-mark{width:54px;height:54px;border-radius:13px;padding:4px}
-.foot-logo .logo-word{font-size:1.35rem;color:#fff}
-:root[data-theme="light"] .foot-logo .logo-word{color:var(--ink)}
-.foot-logo .logo-word small{color:#9fb4c2}
-:root[data-theme="light"] .foot-logo .logo-word small{color:var(--ink2)}
 .foot-bottom{border-top:1px solid rgba(255,255,255,.14);margin-top:12px;padding-top:12px;font-size:.88rem;display:flex;align-items:center;justify-content:space-between;gap:8px 20px;flex-wrap:wrap}
 .foot-bottom nav{display:flex;gap:6px 20px;flex-wrap:wrap}
 .foot-credit{margin-top:0;padding-top:12px;border-top:1px solid rgba(255,255,255,.14);text-align:center;font-size:.82rem;color:#9fb4c2}
@@ -500,11 +507,14 @@ footer.site a.foot-logo:hover{color:#fff;text-decoration:none}
 /* Footer — rearranged compact layout: brand + CTA row, then link columns
    with the office block on the right, credit line, copyright last. */
 footer.site{padding-bottom:max(14px,env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
-.foot-top{display:flex;align-items:center;justify-content:space-between;gap:14px 32px;flex-wrap:wrap;padding:20px 0 16px;border-bottom:1px solid rgba(255,255,255,.14)}
-.foot-top .foot-brand{display:flex;align-items:center;gap:18px;flex-wrap:wrap;min-width:0}
-.foot-top .foot-brand p{margin:0;max-width:340px;font-size:.93rem;line-height:1.5}
-.foot-top-cta{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.foot-top{display:flex;align-items:center;justify-content:space-between;gap:16px 40px;flex-wrap:wrap;padding:20px 0 16px;border-bottom:1px solid rgba(255,255,255,.14)}
+.foot-top .foot-brand{display:flex;align-items:center;min-width:0}
+.foot-top .foot-brand p{margin:0;max-width:440px;font-size:.98rem;line-height:1.55}
+.foot-top-cta{display:flex;align-items:center;gap:14px 28px;flex-wrap:wrap}
 .foot-top-cta h3{color:#fff;font-size:1.15rem;font-weight:800;margin:0}
+/* Footer CTA stays white on teal in both themes — the general footer
+   link colour (and its light-theme override) must not darken it */
+footer.site .foot-top .foot-top-cta a.btn,footer.site .foot-top .foot-top-cta a.btn:hover{color:#fff;text-decoration:none}
 .foot-main{display:grid;grid-template-columns:1.15fr 1fr .95fr 1.25fr;gap:18px 30px;padding:18px 0 6px}
 .foot-main ul{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:.94rem;line-height:1.4}
 .foot-office .foot-area{display:block;font-size:.92rem;line-height:1.5;color:#c7d5df}
@@ -541,9 +551,8 @@ footer.site .foot-bottom .to-top{width:44px;height:44px}
   .foot-top{align-items:flex-start}
 }
 @media (max-width:600px){
-  .foot-top{flex-direction:column;align-items:flex-start;padding:18px 0 14px}
-  .foot-top .foot-brand{flex-direction:column;align-items:flex-start;gap:10px}
-  .foot-top-cta{width:100%;justify-content:space-between}
+  .foot-top{flex-direction:column;align-items:flex-start;gap:16px;padding:18px 0 16px}
+  .foot-top-cta{width:100%;justify-content:space-between;gap:12px 20px}
   .foot-main{grid-template-columns:1fr 1fr;gap:20px 18px;padding:16px 0 4px}
   .foot-office{grid-column:1/-1}
   footer.site .foot-bottom{flex-direction:row;align-items:center}
@@ -570,7 +579,7 @@ footer.site *,footer.site::before,footer.site::after{animation:none !important}
 @media (max-width:960px){
   .grid.c3{grid-template-columns:1fr 1fr}
   .hero-grid{grid-template-columns:1fr}
-  .hero-text{padding:52px 0 44px}
+  .hero-text{padding:36px 0 30px}
   .hero-img{min-height:260px}
   .calc-grid,.why-grid,.quote-grid{grid-template-columns:1fr}
   .foot-grid{grid-template-columns:1fr 1fr;gap:28px}
@@ -602,7 +611,7 @@ footer.site *,footer.site::before,footer.site::after{animation:none !important}
   .foot-grid{grid-template-columns:1fr}
   .foot-bottom{flex-direction:column;align-items:flex-start}
   .logo{font-size:1.25rem}
-  .hero-text{padding:40px 0 34px}
+  .hero-text{padding:30px 0 26px}
   .hero-text p{font-size:1rem}
   .hero-btns .btn,.section-cta .btn{flex:1 1 100%;width:100%}
   .section-cta{gap:10px}
@@ -617,7 +626,7 @@ footer.site *,footer.site::before,footer.site::after{animation:none !important}
 .header-actions .menu-btn{margin-left:0}
 .menu-btn svg{width:22px;height:22px;stroke:var(--ink);stroke-width:2;fill:none;stroke-linecap:round}
 /* Stats strip — glass counters on gradient */
-.stats-band{background:linear-gradient(120deg,#081a30 0%,#0b2e3a 55%,#083344 100%);color:#fff;padding:28px 0;position:relative;overflow:hidden}
+.stats-band{background:linear-gradient(120deg,#081a30 0%,#0b2e3a 55%,#083344 100%);color:#fff;padding:20px 0;position:relative;overflow:hidden}
 .stats-band::before{content:"";position:absolute;inset:0;background:radial-gradient(480px 220px at 90% -20%,rgba(34,211,238,.22),transparent 60%);pointer-events:none}
 .stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;text-align:center;position:relative;z-index:1;max-width:920px;margin:0 auto}
 .stats-grid .stat{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.13);border-radius:14px;padding:16px 10px;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
@@ -686,6 +695,8 @@ a.card{text-decoration:none;color:var(--ink)}
    generic .grid.c3 tablet rule below from dropping these to two across — then
    three on iPad portrait, two on larger phones and one on small phones, so the
    boxes never get squeezed and no text is cut off. */
+section.explore{padding-top:28px;padding-bottom:28px}
+.explore .sec-head{margin-bottom:24px}
 section.explore .grid.c3{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
 .explore .explore-card{padding:20px 18px 18px;border-radius:18px;min-width:0}
 .explore .explore-card:hover{transform:translateY(-5px)}
@@ -695,7 +706,7 @@ section.explore .grid.c3{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
 .explore .explore-card p{font-size:.87rem;line-height:1.4;margin:0;overflow-wrap:break-word}
 .explore .explore-card .more{padding-top:14px;font-size:.88rem;overflow-wrap:break-word}
 @media (max-width:900px){section.explore .grid.c3{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media (max-width:640px){section.explore .grid.c3{grid-template-columns:repeat(2,minmax(0,1fr))}.explore .explore-card:last-child{grid-column:1/-1}}
+@media (max-width:640px){section.explore{padding-top:24px;padding-bottom:24px}section.explore .grid.c3{grid-template-columns:repeat(2,minmax(0,1fr))}.explore .explore-card:last-child{grid-column:1/-1}}
 @media (max-width:400px){section.explore .grid.c3{grid-template-columns:minmax(0,1fr)}.explore .explore-card:last-child{grid-column:auto}}
 .incl{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:8px;color:var(--ink2)}
 .incl li{display:flex;gap:9px;align-items:flex-start}
@@ -908,8 +919,6 @@ img[loading="eager"]{background:var(--surface2)}
 :root[data-theme="light"] .foot-brand .foot-wa{color:#15803d}
 :root[data-theme="light"] .foot-brand .foot-hours{color:var(--ink2)}
 :root[data-theme="light"] .foot-brand .foot-area{color:var(--ink2)}
-:root[data-theme="light"] footer.site a.foot-logo{color:var(--ink)}
-:root[data-theme="light"] footer.site a.foot-logo:hover{color:var(--ink)}
 :root[data-theme="light"] .foot-bottom{border-top-color:var(--line)}
 :root[data-theme="light"] .foot-credit{border-top-color:var(--line);color:var(--ink2)}
 :root[data-theme="light"] .foot-credit a{color:var(--accent-dark)}
@@ -1092,6 +1101,293 @@ header.site.scrolled{box-shadow:0 12px 32px rgba(7,21,39,.14)}
   .ico,.card .more,.state-item,.why-list .tick,.back-link,.share-btn,.rev-btn,.finish-row button,.tour-thumb,.ready-item,summary::after,header.site,.tilt{transition:none}
   .card:hover .ico,.card:hover .more,.state-item:hover,.why-list li:hover .tick,.back-link:hover,.btn:active,details[open] summary::after{transform:none}
 }
+
+/* ===== Turnaround checker — full content width, heading and intro side
+   by side on desktop, form fields and button spanning the whole panel ===== */
+.turnaround{padding-top:28px;padding-bottom:0}
+.turnaround .ta-head{max-width:none;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:16px 56px;align-items:end;margin-bottom:22px}
+.turnaround .ta-head h2{font-size:clamp(2rem,3.6vw,3rem);margin:0}
+.turnaround .ta-head p{font-size:1.08rem;line-height:1.65;margin:0}
+.ta-panel{position:relative;width:100%;padding:38px 42px 34px;border:1.5px solid var(--line);border-radius:26px;box-shadow:var(--shadow-lg);background:linear-gradient(180deg,var(--surface) 0%,var(--surface2) 160%);overflow:hidden}
+.ta-panel::before{content:"";position:absolute;top:0;left:0;right:0;height:6px;background:var(--grad)}
+.ta-panel .form-2{gap:0 26px}
+.ta-panel label.f{font-size:1rem;margin-bottom:22px}
+.ta-panel label.f span{font-family:"Archivo",sans-serif;font-weight:700;font-size:1.02rem;margin-bottom:10px}
+.ta-panel input[type="number"],.ta-panel select{padding:16px 18px;font-size:1.1rem;border-radius:15px;min-height:60px;background:var(--surface)}
+.ta-panel .fee-btn{width:100%;min-height:62px;font-size:1.14rem}
+.ta-panel .tool-result{padding:19px 22px;font-size:1.06rem;border-radius:16px;margin-top:20px}
+.ta-panel .note{font-size:.96rem;line-height:1.6;margin-top:24px;padding-top:19px}
+@media (max-width:820px){
+  .turnaround{padding-top:24px}
+  .turnaround .ta-head{grid-template-columns:1fr;gap:12px;margin-bottom:18px}
+  .turnaround .ta-head h2{font-size:clamp(1.7rem,7vw,2.2rem)}
+  .turnaround .ta-head p{font-size:1rem}
+  .ta-panel{padding:28px 22px 24px;border-radius:22px}
+  .ta-panel label.f{margin-bottom:18px}
+  .ta-panel input[type="number"],.ta-panel select{min-height:56px;font-size:1.05rem}
+  .ta-panel .fee-btn{min-height:58px;font-size:1.08rem}
+}
+
+/* ===== Construction scenes — original SVG/CSS/JS scroll animations:
+   house cutaway, picture opening up, tower floor by floor and process
+   cards. Transform/opacity only, no library, no video. Every scene
+   rests in its finished state without JS or with reduced motion. ===== */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* --- Shared scene scaffolding --- */
+.scene{--sc-ink:#0a2540;--sc-steel:#8aa5bd;--sc-steel2:#5b7a99;--sc-teal:#0d9488;--sc-pale:rgba(8,30,55,.07);--sc-line:rgba(8,30,55,.38);--sc-win:#c4e4f2;--sc-lit:#f5a623;--sc-ground:#c9d6e6;position:relative;padding:0}
+:root[data-theme="dark"] .scene{--sc-ink:#d7e6f5;--sc-steel:#5b7a99;--sc-steel2:#8aa5bd;--sc-teal:#2dd4bf;--sc-pale:rgba(125,211,252,.08);--sc-line:rgba(160,195,225,.42);--sc-win:#16334f;--sc-lit:#fcd34d;--sc-ground:#1e3049}
+.scene-track{position:relative}
+.scene-stage{position:sticky;top:0;height:100svh;min-height:560px;display:flex;flex-direction:column;overflow:hidden;padding-top:132px}
+.scene .wrap{position:relative;z-index:2;width:100%}
+.scene-tag{display:inline-flex;align-items:center;gap:8px;font-family:"Archivo",sans-serif;font-weight:700;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-dark);background:var(--accent-soft);padding:6px 14px;border-radius:999px;margin-bottom:14px}
+.scene-tag::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent);flex:none}
+.scene h2{font-size:clamp(1.55rem,3vw,2.15rem);font-weight:800;margin-bottom:8px}
+.scene h2 em{font-style:normal;color:var(--accent-dark)}
+.sc-fill-ink{fill:var(--sc-ink)}
+.sc-fill-steel{fill:var(--sc-steel)}
+.sc-fill-steel2{fill:var(--sc-steel2)}
+.sc-fill-teal{fill:var(--sc-teal)}
+.sc-fill-pale{fill:var(--sc-pale)}
+.sc-fill-win{fill:var(--sc-win)}
+.sc-fill-lit{fill:var(--sc-lit)}
+.sc-fill-ground{fill:var(--sc-ground)}
+.sc-fill-surface{fill:var(--surface)}
+.sc-stroke-line{stroke:var(--sc-line)}
+.sc-stroke-teal{stroke:var(--sc-teal)}
+.sc-cable{stroke:var(--sc-ink);stroke-width:2.4;stroke-linecap:round;opacity:.75}
+@media (max-width:1180px){.scene-stage{padding-top:96px}}
+@media (max-width:700px){
+  .scene-stage{padding-top:84px;min-height:520px}
+  .scene h2{font-size:1.45rem}
+}
+@media (prefers-reduced-motion: reduce){
+  .scene-track{height:auto !important}
+  .scene-stage{position:static;height:auto;min-height:0;padding-top:52px;padding-bottom:8px}
+  [data-page="home"] .scene .scene-stage{padding-top:28px;padding-bottom:24px}
+}
+
+/* --- 2. Tower, floor by floor --- */
+.scene-tower{background:linear-gradient(180deg,var(--surface2) 0%,var(--bg) 82%)}
+.scene-tower .scene-track{height:305vh}
+.tower-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:10px 48px;flex:1;min-height:0;align-items:stretch}
+.tower-copy{display:flex;flex-direction:column;justify-content:center;padding-bottom:36px;min-width:0}
+.tower-copy .scene-tag{align-self:flex-start}
+.tower-headlines{position:relative;min-height:6.4em;margin-bottom:6px}
+.tower-headlines h2{position:absolute;left:0;top:0;right:0;margin:0;font-size:clamp(1.7rem,3.2vw,2.5rem);opacity:0;will-change:opacity,transform}
+.tower-counter{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin:10px 0 4px}
+.tower-counter .tc-floor{font-family:"Archivo",sans-serif;font-weight:800;font-size:1.5rem;color:var(--ink);font-variant-numeric:tabular-nums}
+.tower-counter .tc-stage{font-family:"Archivo",sans-serif;font-weight:700;font-size:.82rem;letter-spacing:.11em;text-transform:uppercase;color:var(--accent-dark)}
+.tower-progress{height:8px;border-radius:99px;background:var(--surface2);border:1px solid var(--line);overflow:hidden;max-width:440px;margin:10px 0 22px}
+.tower-progress i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:99px;transform:scaleX(1);transform-origin:0 50%}
+.tower-cards{position:relative;min-height:118px;max-width:460px;margin-bottom:24px}
+.tower-card{position:absolute;left:0;top:0;right:0;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px 20px;box-shadow:var(--shadow);opacity:0;will-change:opacity,transform}
+.tower-card b{display:block;font-family:"Archivo",sans-serif;font-size:1.05rem;margin-bottom:4px;color:var(--ink)}
+.tower-card p{margin:0;color:var(--ink2);font-size:.96rem}
+.tower-headlines h2:last-child{opacity:1}
+.tower-cards .tower-card:last-child{opacity:1}
+.tower-visual{min-height:0;position:relative}
+.tower-visual svg{width:100%;height:100%;display:block}
+.tower-beacon{animation:beaconPulse 1.6s ease-in-out infinite}
+@keyframes beaconPulse{0%,100%{opacity:.25}50%{opacity:1}}
+@media (max-width:900px){
+  .scene-tower .scene-track{height:285vh}
+  .tower-grid{grid-template-columns:minmax(0,1fr);gap:0}
+  .tower-copy{justify-content:flex-start;padding-bottom:0}
+  .tower-headlines{min-height:4.6em}
+  .tower-headlines h2{font-size:1.5rem}
+  .tower-cards{min-height:104px;margin-bottom:14px}
+  .tower-card{padding:14px 16px}
+  .tower-copy .btn{align-self:flex-start}
+  .tower-visual{flex:1}
+}
+@media (max-width:700px){
+  .tower-counter .tc-floor{font-size:1.25rem}
+  .tower-progress{margin-bottom:16px}
+}
+@media (prefers-reduced-motion: reduce){
+  .tower-beacon{animation:none;opacity:1}
+  .tower-grid{min-height:560px}
+}
+
+/* --- 3. Home cutaway: closed house opens, then layers separate --- */
+.scene-cutaway{background:linear-gradient(180deg,var(--bg) 0%,var(--surface2) 78%,var(--bg) 100%)}
+.scene-cutaway .scene-track{height:215vh}
+.cut-grid{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:8px 44px;flex:1;min-height:0;align-items:stretch}
+.cut-copy{display:flex;flex-direction:column;justify-content:center;padding-bottom:30px;min-width:0}
+.cut-copy .scene-tag{align-self:flex-start}
+.cut-stage{display:flex;align-items:baseline;gap:14px;margin:2px 0 8px}
+.cut-stage b{font-family:"Archivo",sans-serif;font-weight:800;font-size:2rem;line-height:1;color:var(--accent-dark);font-variant-numeric:tabular-nums}
+.cut-stage span{font-family:"Archivo",sans-serif;font-weight:700;font-size:.82rem;letter-spacing:.11em;text-transform:uppercase;color:var(--ink2)}
+.cut-headlines{position:relative;min-height:5.6em;margin-bottom:4px}
+.cut-headlines h2{position:absolute;left:0;top:0;right:0;margin:0;font-size:clamp(1.65rem,3.1vw,2.4rem);opacity:0;will-change:opacity,transform}
+.cut-headlines h2:last-child{opacity:1}
+.cut-hint{color:var(--ink2);margin:0 0 16px;font-size:.98rem;max-width:440px}
+.cut-detail{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px 20px;box-shadow:var(--shadow);max-width:470px;min-height:118px}
+.cut-detail b{display:flex;align-items:center;gap:9px;font-family:"Archivo",sans-serif;font-size:1.08rem;color:var(--ink);margin-bottom:5px}
+.cut-detail b::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--grad);background-color:var(--accent);flex:none}
+.cut-detail p{margin:0;color:var(--ink2);font-size:.96rem}
+.cut-visual{position:relative;min-height:0;min-width:0}
+.cut-visual svg{width:100%;height:100%;display:block}
+.cut-label{position:absolute;z-index:3;transform:translate(-50%,-50%);display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:6px 12px;border-radius:999px;border:1.5px solid var(--accent);background:var(--surface);color:var(--ink);font-family:"Archivo",sans-serif;font-weight:700;font-size:.8rem;line-height:1;cursor:pointer;box-shadow:0 8px 20px rgba(8,20,38,.16);white-space:nowrap;will-change:transform,opacity}
+.cut-label::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent);flex:none}
+.cut-label:hover{border-color:var(--accent-dark);color:var(--accent-dark)}
+.cut-label[aria-pressed="true"]{background:var(--grad);background-color:var(--accent);color:#fff;border-color:transparent}
+.cut-label[aria-pressed="true"]::before{background:#fff}
+.cut-label:focus-visible{outline:3px solid var(--glow);outline-offset:2px}
+@media (max-width:900px){
+  .scene-cutaway .scene-track{height:225vh}
+  .cut-grid{display:flex;flex-direction:column;gap:0}
+  .cut-copy{display:contents}
+  .cut-copy .scene-tag{order:1;align-self:flex-start}
+  .cut-stage{order:2}
+  .cut-headlines{order:3}
+  .cut-visual{order:4;flex:1;min-height:0;width:100%}
+  .cut-detail{order:5;margin-top:10px}
+  .scene-cutaway .scene-stage{padding-bottom:92px}
+  .cut-headlines{min-height:3.9em}
+  .cut-headlines h2{font-size:1.5rem}
+  .cut-stage b{font-size:1.55rem}
+  .cut-hint{display:none}
+  .cut-detail{min-height:0;padding:13px 16px;max-width:none}
+  .cut-detail p{font-size:.9rem}
+  .cut-visual{flex:1}
+  .cut-label{font-size:.7rem;padding:5px 9px;min-height:30px}
+}
+@media (prefers-reduced-motion: reduce){
+  .cut-grid{min-height:600px}
+  .cut-headlines h2{opacity:0}
+  .cut-headlines h2:last-child{opacity:1}
+}
+
+/* --- 5. Process cards slide sideways on vertical scroll --- */
+.scene-process{background:linear-gradient(180deg,var(--surface2) 0%,var(--bg) 85%)}
+.scene-process .scene-track{height:205vh}
+.process-stage{justify-content:center;padding-bottom:30px}
+.process-head{margin-bottom:26px}
+.process-head .scene-tag{margin-bottom:10px}
+.process-head h2{font-size:clamp(1.6rem,2.9vw,2.1rem);max-width:720px}
+.process-viewport{overflow:hidden}
+.process-strip{display:flex;gap:22px;will-change:transform}
+.process-card{flex:0 0 min(520px,86vw);display:flex;flex-direction:column;align-items:flex-start}
+.process-card h3{font-size:1.35rem;margin-bottom:8px}
+.process-card p{color:var(--ink2);margin:0 0 18px;font-size:1.02rem}
+.process-card .more{margin-top:auto;font-weight:700;text-decoration:none}
+.process-card .more:hover{text-decoration:underline}
+.process-progress{height:8px;border-radius:99px;background:var(--surface2);border:1px solid var(--line);overflow:hidden;margin-top:28px}
+.process-progress i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:99px;transform:scaleX(1);transform-origin:0 50%}
+.process-count{margin-top:12px;font-family:"Archivo",sans-serif;font-weight:700;font-size:.85rem;letter-spacing:.08em;color:var(--ink2);font-variant-numeric:tabular-nums}
+@media (max-width:700px){
+  .scene-process .scene-track{height:215vh}
+  .process-card{flex-basis:84vw;padding:24px 20px}
+  .process-card h3{font-size:1.2rem}
+  .process-head{margin-bottom:20px}
+}
+@media (prefers-reduced-motion: reduce){
+  .process-viewport{overflow:visible}
+  .process-strip{flex-wrap:wrap;transform:none !important}
+  .process-card{flex:1 1 260px}
+  .process-stage{padding-bottom:52px}
+}
+
+/* --- Phones & tablets: scenes are NOT pinned. A pinned (sticky) stage
+   inside a tall scroll track left a full blank screen after every scene
+   on phones where sticky fails, so on narrow screens each scene takes
+   only the height its content needs and its animation plays once, smoothly,
+   when the scene scrolls into view (see the scene script). No blank
+   track, no dead scroll, and the house/tower are cropped in close
+   (viewBox switched in the script) so they read big and clear. --- */
+@media (max-width:900px){
+  .scene .scene-track{height:auto !important}
+  .scene .scene-stage{position:static;height:auto;min-height:0;overflow:visible;padding-top:36px;padding-bottom:36px}
+  .scene-cutaway .scene-stage{padding-bottom:36px}
+  [data-page="home"] .scene .scene-stage{padding-top:24px;padding-bottom:24px}
+  .cut-grid,.tower-grid{min-height:0}
+  .cut-headlines{min-height:2.4em;margin-bottom:2px}
+  .cut-visual{flex:none;width:100%;aspect-ratio:432/576;max-height:600px;margin:6px auto 0;overflow:hidden}
+  .tower-visual{overflow:hidden}
+  .cut-detail{margin-top:14px}
+  .cut-sky{display:none}
+  .tower-headlines{min-height:2.4em}
+  .tower-cards{overflow:hidden}
+  .tower-visual{flex:none;height:min(62svh,540px);min-height:380px;margin-top:20px}
+  .process-viewport{overflow:visible}
+  .process-strip{flex-direction:column;flex-wrap:nowrap;transform:none !important;gap:16px}
+  .process-card{flex:none;width:100%}
+  .process-progress,.process-count{display:none}
+}
+
+/* --- Desktop scenes: the pinned stage sits directly under the sticky
+   header and its content fills it — wider wrap, the house/tower cropped
+   in close (viewBox switched in the script, same crop as phones) and
+   larger copy — so there is no blank band inside a scene and only a
+   normal section gap before the next heading. Tracks are shorter, so
+   the animation finishes without dead scrolling. --- */
+@media (min-width:901px) and (prefers-reduced-motion:no-preference){
+  .scene .wrap{max-width:min(1420px,96vw)}
+  .scene-stage{top:112px;height:min(calc(100svh - 112px),900px);min-height:0;padding-top:30px;padding-bottom:34px}
+  [data-page="home"] .scene-stage{padding-top:20px;padding-bottom:24px}
+  .scene-cutaway .scene-track{height:165vh}
+  .scene-tower .scene-track{height:200vh}
+  .scene-process .scene-track{height:160vh}
+  .cut-grid,.tower-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 48px}
+  .cut-copy,.tower-copy{justify-content:center;padding-bottom:0}
+  .cut-sky{display:none}
+  .cut-stage b{font-size:clamp(2rem,4.6svh,2.9rem)}
+  .cut-headlines,.tower-headlines{font-size:clamp(1.7rem,2.4vw,2.35rem);min-height:1.25em;margin-bottom:14px}
+  .cut-headlines h2,.tower-headlines h2{font-size:1em}
+  .cut-hint{font-size:1.08rem;max-width:520px;margin-bottom:24px}
+  .cut-detail{max-width:540px;min-height:clamp(118px,17svh,176px);padding:24px 26px}
+  .cut-detail b{font-size:1.22rem;margin-bottom:8px}
+  .cut-detail p{font-size:1.05rem}
+  .cut-label{font-size:.86rem;padding:8px 14px;min-height:38px}
+  .tower-counter{margin:6px 0}
+  .tower-counter .tc-floor{font-size:1.85rem}
+  .tower-progress{max-width:520px;margin:12px 0 26px}
+  .tower-cards{min-height:clamp(118px,17svh,176px);max-width:540px;margin-bottom:28px}
+  .tower-card{padding:24px 26px}
+  .tower-card b{font-size:1.22rem;margin-bottom:8px}
+  .tower-card p{font-size:1.05rem}
+  .process-stage{justify-content:center;padding-bottom:34px}
+  .process-head{margin-bottom:30px}
+  .process-head h2{font-size:clamp(2rem,3.4vw,3rem);max-width:860px}
+  .process-card{flex-basis:min(560px,86vw);min-height:clamp(300px,42svh,440px);padding:36px}
+  .process-card h3{font-size:1.6rem}
+  .process-card p{font-size:1.1rem}
+}
+@media (min-width:901px) and (max-width:1180px) and (prefers-reduced-motion:no-preference){
+  .scene-stage{top:68px;height:min(calc(100svh - 68px),900px)}
+}
+@media (min-width:901px) and (max-width:1100px) and (prefers-reduced-motion:no-preference){
+  .cut-headlines,.tower-headlines{min-height:2.35em}
+}
+@media (min-width:901px) and (max-height:760px) and (prefers-reduced-motion:no-preference){
+  .cut-hint{display:none}
+  .cut-detail,.tower-cards{min-height:112px}
+  .process-card{min-height:280px}
+}
+
+/* --- Stacked headlines/cards size to their tallest item ---
+   The cutaway and tower headlines crossfade in one spot. They used to be
+   absolutely positioned inside a guessed min-height (one line on wide
+   screens), but the longer headlines wrap to two lines in their column,
+   so the second line spilled onto the card/counter below — the overlap
+   seen on "The front opens. The counting begins." Stacking them in one
+   grid cell instead makes the container exactly as tall as the tallest
+   headline/card at every width: no overlap, no reserved blank line. */
+.scene .cut-headlines,.scene .tower-headlines,.scene .tower-cards{display:grid;min-height:0}
+.scene .cut-headlines h2,.scene .tower-headlines h2,.scene .tower-cards .tower-card{grid-area:1/1;position:relative;left:auto;top:auto;right:auto}
+
+/* --- Mobile sticky CTA (phones only, appears after the hero) --- */
+.mobile-cta{display:none}
+@media (max-width:700px){
+  .mobile-cta{position:fixed;left:0;right:0;bottom:0;z-index:55;display:flex;gap:10px;padding:10px 14px calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:var(--header-bg);-webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5);border-top:1px solid var(--line);box-shadow:0 -8px 28px rgba(7,21,39,.12);transform:translateY(110%);transition:transform .35s cubic-bezier(.22,.61,.36,1)}
+  .mobile-cta.show{transform:none}
+  .mobile-cta .btn{flex:1;min-height:50px}
+  .mobile-cta .btn.ghost{flex:0 0 118px;background:var(--surface)}
+}
+@media (prefers-reduced-motion: reduce){.mobile-cta{transition:none}}
+@media print{.mobile-cta{display:none !important}.scene-track{height:auto !important}.scene-stage{position:static;height:auto}}
 </style>
 </head>
 <body>
@@ -1327,15 +1623,150 @@ window.elSetLoading=function(btn,on,label){
     </div>
   </div>
 
-  <!-- FEE / TURNAROUND CHECKER — timing only, never a dollar price -->
-  <section aria-label="Turnaround checker" style="padding-top:54px;padding-bottom:0">
-    <div class="wrap">
-      <div class="sec-head">
-        <span class="tag">Turnaround Checker</span>
-        <h2>How fast can we turn your estimate around?</h2>
-        <p>Enter your floor area and how many trades you need. This checker shows <b>timing only</b> — it never shows a dollar price. Our first reply is within 6 hours, and the estimate itself typically takes 24–48 hours after approval — two separate timings. Your estimating fee is a fixed quote we send you before any work starts.</p>
+  <!-- HOME CUTAWAY — closed house opens, layers separate, trade labels -->
+  <section class="scene scene-cutaway" aria-label="Inside a home estimate, trade by trade">
+    <div class="scene-track" id="cutTrack">
+      <div class="scene-stage">
+        <div class="wrap cut-grid">
+          <div class="cut-copy">
+            <span class="scene-tag">Inside the Estimate</span>
+            <div class="cut-stage" aria-hidden="true"><b id="cutStageNum">03</b><span id="cutStageName">Layer by layer</span></div>
+            <div class="cut-headlines" aria-hidden="true">
+              <h2 data-cut-head>One home. <em>Every trade inside.</em></h2>
+              <h2 data-cut-head>The front opens. <em>The counting begins.</em></h2>
+              <h2 data-cut-head>Layer by layer, <em>nothing missed.</em></h2>
+            </div>
+            <p class="sr-only">Scroll to open the house and separate its layers: roof, upper floor, ground floor and foundation. Select a trade label to see what its estimate counts.</p>
+            <p class="cut-hint">Keep scrolling — the house opens up, then separates into layers. Tap a trade label to see what we count in that part of your estimate.</p>
+            <div class="cut-detail" aria-live="polite">
+              <b id="cutDetailTitle">Every trade, counted</b>
+              <p id="cutDetailText">Concrete to finishes — tap a label on the house and we will show you what goes into that trade's estimate.</p>
+            </div>
+          </div>
+          <div class="cut-visual" id="cutVisual">
+            <svg viewBox="104 4 432 576" preserveAspectRatio="xMidYMid meet" role="img" aria-label="A house shown in cutaway: roof, upper floor rooms, ground floor rooms and foundation, labelled by trade">
+              <!-- sky + ground -->
+              <circle cx="556" cy="74" r="30" class="sc-fill-lit cut-sky" opacity=".55"/>
+              <g class="sc-fill-pale cut-sky"><ellipse cx="96" cy="86" rx="52" ry="17"/><ellipse cx="132" cy="74" rx="36" ry="14"/></g>
+              <rect x="0" y="512" width="640" height="68" class="sc-fill-ground" opacity=".5"/>
+              <path d="M0 512 H640" class="sc-stroke-line" stroke-width="2.4" fill="none"/>
+              <g class="cut-sky"><rect x="66" y="462" width="7" height="50" class="sc-fill-steel2"/><circle cx="70" cy="442" r="30" class="sc-fill-teal" opacity=".45"/></g>
+              <g class="cut-sky"><rect x="566" y="470" width="6" height="42" class="sc-fill-steel2"/><circle cx="569" cy="454" r="24" class="sc-fill-teal" opacity=".45"/></g>
+
+              <!-- foundation layer -->
+              <g id="cutFoundation" transform="translate(0 46)">
+                <rect x="188" y="500" width="26" height="26" class="sc-fill-steel2"/>
+                <rect x="307" y="500" width="26" height="26" class="sc-fill-steel2"/>
+                <rect x="426" y="500" width="26" height="26" class="sc-fill-steel2"/>
+                <rect x="152" y="480" width="336" height="22" rx="3" class="sc-fill-ink"/>
+                <path d="M170 491 h300 M196 480 v22 M248 480 v22 M300 480 v22 M352 480 v22 M404 480 v22 M452 480 v22" class="sc-stroke-teal" stroke-width="2" fill="none" opacity=".65"/>
+              </g>
+
+              <!-- ground floor layer: kitchen + living -->
+              <g id="cutGround" transform="translate(0 12)">
+                <rect x="170" y="334" width="300" height="142" class="sc-fill-surface"/>
+                <rect x="170" y="334" width="300" height="142" fill="none" class="sc-stroke-line" stroke-width="2.4"/>
+                <rect x="316" y="334" width="8" height="142" class="sc-fill-steel2"/>
+                <rect x="162" y="468" width="316" height="12" rx="2" class="sc-fill-steel2"/>
+                <!-- kitchen -->
+                <rect x="182" y="352" width="118" height="30" class="sc-fill-pale"/>
+                <path d="M182 367 h118 M211 352 v30 M241 352 v30 M271 352 v30" class="sc-stroke-line" stroke-width="1.8" fill="none"/>
+                <rect x="182" y="428" width="126" height="40" class="sc-fill-teal" opacity=".28"/>
+                <rect x="178" y="420" width="134" height="9" rx="2" class="sc-fill-ink"/>
+                <path d="M206 429 v39 M238 429 v39 M270 429 v39" class="sc-stroke-line" stroke-width="1.8" fill="none"/>
+                <circle cx="222" cy="414" r="7" fill="none" class="sc-stroke-teal" stroke-width="2.4"/>
+                <circle cx="262" cy="414" r="7" fill="none" class="sc-stroke-teal" stroke-width="2.4"/>
+                <path d="M214 334 v26 M272 334 v26" class="sc-stroke-line" stroke-width="2" fill="none"/>
+                <circle cx="214" cy="368" r="8" class="sc-fill-lit"/>
+                <circle cx="272" cy="368" r="8" class="sc-fill-lit"/>
+                <!-- living / finishes -->
+                <rect x="352" y="452" width="96" height="10" rx="5" class="sc-fill-teal" opacity=".35"/>
+                <rect x="360" y="416" width="84" height="30" rx="8" class="sc-fill-teal" opacity=".55"/>
+                <rect x="352" y="402" width="100" height="24" rx="9" class="sc-fill-teal" opacity=".4"/>
+                <path d="M402 402 v44" class="sc-stroke-line" stroke-width="2" fill="none"/>
+                <rect x="366" y="352" width="72" height="38" class="sc-fill-win"/>
+                <rect x="366" y="352" width="72" height="38" fill="none" class="sc-stroke-teal" stroke-width="2.2"/>
+                <path d="M402 352 v38 M366 371 h72" class="sc-stroke-teal" stroke-width="1.8" fill="none"/>
+                <path d="M338 468 h124 M338 458 h124" class="sc-stroke-line" stroke-width="1.6" fill="none" opacity=".7"/>
+              </g>
+
+              <!-- upper floor layer: bedroom + bathroom -->
+              <g id="cutUpper" transform="translate(0 -30)">
+                <rect x="170" y="198" width="300" height="128" class="sc-fill-surface"/>
+                <rect x="170" y="198" width="300" height="128" fill="none" class="sc-stroke-line" stroke-width="2.4"/>
+                <rect x="316" y="198" width="8" height="128" class="sc-fill-steel2"/>
+                <rect x="162" y="320" width="316" height="12" rx="2" class="sc-fill-steel2"/>
+                <!-- framing studs on the divider -->
+                <path d="M296 198 v122 M306 198 v122 M334 198 v122 M344 198 v122" class="sc-stroke-teal" stroke-width="2.4" fill="none" opacity=".8"/>
+                <!-- bedroom / drywall -->
+                <rect x="190" y="222" width="62" height="52" class="sc-fill-win"/>
+                <rect x="190" y="222" width="62" height="52" fill="none" class="sc-stroke-teal" stroke-width="2.2"/>
+                <path d="M221 222 v52 M190 248 h62" class="sc-stroke-teal" stroke-width="1.8" fill="none"/>
+                <rect x="188" y="292" width="104" height="24" rx="5" class="sc-fill-teal" opacity=".5"/>
+                <rect x="194" y="282" width="34" height="16" rx="5" class="sc-fill-surface"/>
+                <rect x="194" y="282" width="34" height="16" rx="5" fill="none" class="sc-stroke-line" stroke-width="1.8"/>
+                <path d="M188 316 v10 M292 316 v10" class="sc-stroke-line" stroke-width="3" fill="none"/>
+                <!-- bathroom / plumbing -->
+                <path d="M436 214 v44 M436 214 h-26" fill="none" class="sc-stroke-teal" stroke-width="3.4" stroke-linecap="round"/>
+                <circle cx="402" cy="220" r="6" class="sc-fill-teal"/>
+                <path d="M394 232 l-4 12 M402 234 v12 M410 232 l4 12" class="sc-stroke-teal" stroke-width="2" fill="none" opacity=".7"/>
+                <path d="M356 292 h104 v10 a16 16 0 0 1 -16 16 h-72 a16 16 0 0 1 -16 -16 z" class="sc-fill-win"/>
+                <path d="M356 292 h104" class="sc-stroke-teal" stroke-width="2.6" fill="none"/>
+                <path d="M372 318 v8 M444 318 v8" class="sc-stroke-line" stroke-width="3" fill="none"/>
+                <rect x="356" y="238" width="40" height="30" class="sc-fill-pale"/>
+                <path d="M356 253 h40" class="sc-stroke-line" stroke-width="1.8" fill="none"/>
+              </g>
+
+              <!-- roof layer -->
+              <g id="cutRoof" transform="translate(0 -64)">
+                <rect x="408" y="96" width="30" height="58" class="sc-fill-steel2"/>
+                <rect x="402" y="88" width="42" height="12" rx="2" class="sc-fill-ink"/>
+                <polygon points="320,84 502,202 138,202" class="sc-fill-ink"/>
+                <polygon points="320,112 462,202 178,202" class="sc-fill-pale"/>
+                <path d="M212 162 L428 162 M252 132 L388 132" class="sc-stroke-teal" stroke-width="2.2" fill="none" opacity=".75"/>
+                <rect x="132" y="196" width="376" height="12" rx="3" class="sc-fill-teal"/>
+              </g>
+
+              <!-- closed front facade: opens away on scroll -->
+              <g id="cutFacade" opacity="0">
+                <rect x="170" y="198" width="300" height="278" class="sc-fill-surface"/>
+                <path d="M170 232 h300 M170 266 h300 M170 300 h300 M170 368 h300 M170 402 h300 M170 436 h300" class="sc-stroke-line" stroke-width="1.6" fill="none" opacity=".65"/>
+                <rect x="170" y="198" width="300" height="278" fill="none" class="sc-stroke-line" stroke-width="2.6"/>
+                <rect x="198" y="222" width="62" height="62" class="sc-fill-win"/>
+                <rect x="380" y="222" width="62" height="62" class="sc-fill-win"/>
+                <rect x="198" y="356" width="62" height="62" class="sc-fill-win"/>
+                <path d="M229 222 v62 M198 253 h62 M411 222 v62 M380 253 h62 M229 356 v62 M198 387 h62" class="sc-stroke-teal" stroke-width="2" fill="none"/>
+                <rect x="198" y="222" width="62" height="62" fill="none" class="sc-stroke-teal" stroke-width="2.4"/>
+                <rect x="380" y="222" width="62" height="62" fill="none" class="sc-stroke-teal" stroke-width="2.4"/>
+                <rect x="198" y="356" width="62" height="62" fill="none" class="sc-stroke-teal" stroke-width="2.4"/>
+                <rect x="378" y="376" width="58" height="100" rx="4" class="sc-fill-teal" opacity=".8"/>
+                <circle cx="424" cy="428" r="4.5" class="sc-fill-lit"/>
+              </g>
+            </svg>
+            <button type="button" class="cut-label" data-trade="roofing" data-layer="roof" data-x="320" data-y="150" style="left:50%;top:15%" aria-pressed="false">Roofing</button>
+            <button type="button" class="cut-label" data-trade="drywall" data-layer="upper" data-x="240" data-y="262" style="left:37.5%;top:40%" aria-pressed="false">Drywall</button>
+            <button type="button" class="cut-label" data-trade="plumbing" data-layer="upper" data-x="408" data-y="262" style="left:63.7%;top:40%" aria-pressed="false">Plumbing</button>
+            <button type="button" class="cut-label" data-trade="framing" data-layer="upper" data-x="320" data-y="306" style="left:50%;top:47.5%" aria-pressed="false">Framing</button>
+            <button type="button" class="cut-label" data-trade="electrical" data-layer="ground" data-x="243" data-y="398" style="left:38%;top:70.5%" aria-pressed="false">Electrical</button>
+            <button type="button" class="cut-label" data-trade="finishes" data-layer="ground" data-x="402" data-y="398" style="left:62.8%;top:70.5%" aria-pressed="false">Finishes</button>
+            <button type="button" class="cut-label" data-trade="concrete" data-layer="foundation" data-x="320" data-y="491" style="left:50%;top:92.5%" aria-pressed="false">Concrete</button>
+          </div>
+        </div>
       </div>
-      <div class="panel fee-calc" style="max-width:920px">
+    </div>
+  </section>
+
+  <!-- FEE / TURNAROUND CHECKER — timing only, never a dollar price -->
+  <section class="turnaround" aria-label="Turnaround checker">
+    <div class="wrap">
+      <div class="sec-head ta-head">
+        <div>
+          <span class="tag">Turnaround Checker</span>
+          <h2>How fast can we turn your estimate around?</h2>
+        </div>
+        <p>Add your floor area and the number of trades, and we will tell you how long it should take. This checker only shows <b>timing</b>, not price. We usually reply within 6 hours. Once you approve, your estimate is typically ready in 24 to 48 hours. Your fee is fixed in a quote we send before any work begins.</p>
+      </div>
+      <div class="panel fee-calc ta-panel">
         <div class="form-2">
           <label class="f"><span>Floor area (sq ft)</span><input type="number" class="fee-sqft" min="0" step="any" placeholder="e.g. 2,400" /></label>
           <label class="f"><span>Number of trades</span>
@@ -1350,13 +1781,13 @@ window.elSetLoading=function(btn,on,label){
         </div>
         <button class="btn fee-btn" type="button" style="width:100%">Check My Turnaround</button>
         <div class="tool-result fee-result" aria-live="polite"></div>
-        <p class="note">No price is shown here, on purpose: every fee is quoted per project. Send your plans and you will get one fixed quote — price and delivery time — before we start.</p>
+        <p class="note">Each project is quoted on its own, so send your plans and we will send one fixed quote with price and delivery time before we start.</p>
       </div>
     </div>
   </section>
 
   <!-- EXPLORE — every feature opens on its own page -->
-  <section class="explore" aria-label="Explore EstimatingLab" style="padding-top:54px">
+  <section class="explore" aria-label="Explore EstimatingLab">
     <div class="wrap">
       <div class="sec-head">
         <span class="tag">Explore</span>
@@ -1468,6 +1899,111 @@ window.elSetLoading=function(btn,on,label){
       </div>
     </div>
   </section>
+  <!-- TOWER, FLOOR BY FLOOR — scroll scene, original SVG -->
+  <section class="scene scene-tower" aria-label="Estimating at every stage of the build">
+    <div class="scene-track" id="towerTrack">
+      <div class="scene-stage">
+        <div class="wrap tower-grid">
+          <div class="tower-copy">
+            <span class="scene-tag">Floor by Floor</span>
+            <p class="sr-only">We estimate every stage of the build: foundations, frame, envelope and fit-out.</p>
+            <div class="tower-headlines" aria-hidden="true">
+              <h2 data-stage-head>It starts <em>below ground.</em></h2>
+              <h2 data-stage-head>Steel and framing, <em>floor by floor.</em></h2>
+              <h2 data-stage-head>The outside, <em>sealed and priced.</em></h2>
+              <h2 data-stage-head>Inside, <em>every finish counted.</em></h2>
+            </div>
+            <div class="tower-counter" aria-hidden="true">
+              <span class="tc-floor" id="towerFloor">Floor 14 / 14</span>
+              <span class="tc-stage" id="towerStage">Fit-out</span>
+            </div>
+            <div class="tower-progress" aria-hidden="true"><i id="towerBar"></i></div>
+            <div class="tower-cards" aria-hidden="true">
+              <div class="tower-card" data-stage-card><b>Foundations</b><p>Concrete, earthwork and site preparation quantities, measured from your drawings.</p></div>
+              <div class="tower-card" data-stage-card><b>Frame</b><p>Steel, framing and deck quantities for each level of the building.</p></div>
+              <div class="tower-card" data-stage-card><b>Envelope</b><p>Roofing, masonry, exterior finishes and insulation — the full outer skin.</p></div>
+              <div class="tower-card" data-stage-card><b>Fit-out</b><p>Drywall, MEP, HVAC, flooring and painting, room by room.</p></div>
+            </div>
+            <div><a class="btn" href="#quote">Get an Estimate</a></div>
+          </div>
+          <div class="tower-visual">
+            <svg viewBox="64 20 472 620" preserveAspectRatio="xMidYMid meet" role="img" aria-label="A building tower rising floor by floor beside a small crane, finishing with lit windows">
+              <defs>
+                <pattern id="towerLattice" width="13" height="20" patternUnits="userSpaceOnUse">
+                  <path d="M0 20 L13 0 M0 0 L13 20" fill="none" class="sc-stroke-teal" stroke-width="2"/>
+                </pattern>
+                <pattern id="towerJibLattice" width="26" height="14" patternUnits="userSpaceOnUse">
+                  <path d="M0 14 L13 0 L26 14" fill="none" class="sc-stroke-teal" stroke-width="2"/>
+                </pattern>
+                <clipPath id="towerMastClip"><rect id="towerMastClipRect" x="438" y="92" width="34" height="498"/></clipPath>
+              </defs>
+              <!-- ground -->
+              <rect x="0" y="590" width="560" height="50" class="sc-fill-ground" opacity=".55"/>
+              <path d="M0 590 H560" class="sc-stroke-line" stroke-width="2.4" fill="none"/>
+              <!-- neighbours -->
+              <g class="sc-fill-pale">
+                <rect x="18" y="430" width="84" height="160"/>
+                <rect x="40" y="382" width="52" height="208"/>
+                <rect x="492" y="472" width="56" height="118"/>
+              </g>
+              <!-- foundation -->
+              <g id="towerFoundation">
+                <rect x="164" y="608" width="16" height="26" class="sc-fill-steel2"/>
+                <rect x="262" y="608" width="16" height="26" class="sc-fill-steel2"/>
+                <rect x="360" y="608" width="16" height="26" class="sc-fill-steel2"/>
+                <rect x="128" y="590" width="284" height="18" rx="3" class="sc-fill-ink"/>
+                <rect x="138" y="578" width="264" height="12" class="sc-fill-steel2"/>
+              </g>
+              <!-- floors (built by script; finished tower without it) -->
+              <g id="towerFloors"></g>
+              <!-- envelope skin -->
+              <g id="towerEnvelope">
+                <rect x="150" y="114" width="240" height="464" class="sc-fill-teal" opacity=".13"/>
+                <path d="M190 114 V578 M230 114 V578 M270 114 V578 M310 114 V578 M350 114 V578" fill="none" class="sc-stroke-teal" stroke-width="2" opacity=".55"/>
+                <rect x="150" y="114" width="240" height="464" fill="none" class="sc-stroke-teal" stroke-width="2.4" opacity=".7"/>
+              </g>
+              <!-- roof -->
+              <g id="towerRoof">
+                <rect x="250" y="74" width="84" height="28" rx="3" class="sc-fill-steel"/>
+                <rect x="142" y="100" width="256" height="14" rx="3" class="sc-fill-ink"/>
+                <circle id="towerBeacon" cx="292" cy="64" r="6" class="sc-fill-lit tower-beacon"/>
+              </g>
+              <!-- climbing crane -->
+              <g id="towerCrane" opacity="0">
+                <rect x="428" y="578" width="54" height="12" rx="3" class="sc-fill-ink"/>
+                <g clip-path="url(#towerMastClip)">
+                  <rect x="442" y="92" width="26" height="498" fill="url(#towerLattice)"/>
+                  <path d="M442 92 V590 M468 92 V590" class="sc-stroke-teal" stroke-width="3.4" fill="none"/>
+                </g>
+                <g id="towerJib">
+                  <path d="M442 14 L455 -34 L468 14" fill="none" class="sc-stroke-teal" stroke-width="3.4" stroke-linejoin="round"/>
+                  <path d="M455 -30 L246 2 M455 -30 L514 2" fill="none" class="sc-stroke-line" stroke-width="2"/>
+                  <rect x="238" y="0" width="282" height="14" fill="url(#towerJibLattice)"/>
+                  <path d="M238 0 H520 M238 14 H520" class="sc-stroke-teal" stroke-width="3.4" fill="none"/>
+                  <rect x="496" y="14" width="34" height="40" rx="3" class="sc-fill-ink"/>
+                  <rect x="276" y="14" width="32" height="13" rx="3" class="sc-fill-ink"/>
+                </g>
+                <line id="towerCable" class="sc-cable" x1="292" y1="120" x2="292" y2="180"/>
+                <g id="towerBeam">
+                  <rect x="-62" y="-7" width="124" height="14" rx="2" class="sc-fill-steel2"/>
+                  <path d="M-62 -7 H62 M-62 7 H62" class="sc-stroke-teal" stroke-width="3.4" fill="none"/>
+                  <path d="M-30 -7 V-20 M30 -7 V-20" class="sc-cable" fill="none"/>
+                </g>
+              </g>
+              <!-- trees -->
+              <g>
+                <rect x="86" y="556" width="6" height="34" class="sc-fill-steel2"/>
+                <circle cx="89" cy="540" r="24" class="sc-fill-teal" opacity=".5"/>
+                <rect x="516" y="560" width="6" height="30" class="sc-fill-steel2"/>
+                <circle cx="519" cy="546" r="20" class="sc-fill-teal" opacity=".5"/>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   </div><!-- /page home -->
 
   <div class="page" data-page="services">
@@ -1698,16 +2234,24 @@ window.elSetLoading=function(btn,on,label){
 
   <div class="page" data-page="process">
   <!-- PROCESS -->
-  <section id="process">
-    <div class="wrap">
-      <div class="sec-head">
-        <span class="tag">How It Works</span>
-        <h2>From plans to finished estimate in three simple steps</h2>
-      </div>
-      <div class="grid c3">
-        <article class="card"><div class="step-num">01</div><h3>Send your plans</h3><p>Send your request through the quote form, then email your drawings to quotes@estimatinglab.com — plan files are not uploaded through the form.</p><a class="more" href="#quote">Go to the quote form →</a></article>
-        <article class="card"><div class="step-num">02</div><h3>We do the numbers</h3><p>We measure and price everything with local rates, in a clean spreadsheet.</p><a class="more" href="#calculator">Try the calculator →</a></article>
-        <article class="card"><div class="step-num">03</div><h3>Review, revise, bid</h3><p>Review the numbers, ask for revisions if the scope changed — then bid.</p><a class="more" href="#quote">Get an Estimate →</a></article>
+  <section class="scene scene-process" id="process" aria-label="How it works">
+    <div class="scene-track" id="processTrack">
+      <div class="scene-stage process-stage">
+        <div class="wrap">
+          <div class="process-head">
+            <span class="scene-tag">How It Works</span>
+            <h2>From plans to finished estimate in three simple steps</h2>
+          </div>
+          <div class="process-viewport">
+            <div class="process-strip" id="processStrip">
+              <article class="card process-card"><div class="step-num">01</div><h3>Send your plans</h3><p>Send your request through the quote form, then email your drawings to quotes@estimatinglab.com — plan files are not uploaded through the form. Our first reply is within 6 hours.</p><a class="more" href="#quote">Go to the quote form →</a></article>
+              <article class="card process-card"><div class="step-num">02</div><h3>We do the numbers</h3><p>One fixed quote — price and delivery time — before we start. Then we measure and price everything with local rates, in a clean spreadsheet, typically back in 24–48 hours after approval.</p><a class="more" href="#calculator">Try the calculator →</a></article>
+              <article class="card process-card"><div class="step-num">03</div><h3>Review, revise, bid</h3><p>Review the numbers, ask for revisions if the scope changed — then bid with confidence.</p><a class="more" href="#quote">Get an Estimate →</a></article>
+            </div>
+          </div>
+          <div class="process-progress" aria-hidden="true"><i id="processBar"></i></div>
+          <div class="process-count" aria-hidden="true"><span id="processCount">Step 3 / 3</span></div>
+        </div>
       </div>
     </div>
   </section>
@@ -2225,7 +2769,7 @@ window.elSetLoading=function(btn,on,label){
       <div class="quote-grid" style="grid-template-columns:1fr;max-width:920px;margin:0 auto">
         <div class="panel fee-calc" style="box-shadow:var(--shadow)">
           <h3 style="margin-bottom:6px">Turnaround checker</h3>
-          <p style="color:var(--ink2);margin:0 0 16px">Enter your floor area and number of trades to see your turnaround. Our first reply is within 6 hours; the estimate itself typically takes 24–48 hours after approval. <b>This checker never shows a dollar price</b> — your fee is the fixed quote we send you before any work starts.</p>
+          <p style="color:var(--ink2);margin:0 0 16px">Add your floor area and the number of trades, and we will tell you how long it should take. This checker only shows <b>timing</b>, not price. We usually reply within 6 hours. Once you approve, your estimate is typically ready in 24 to 48 hours. Your fee is fixed in a quote we send before any work begins.</p>
           <div class="form-2">
             <label class="f"><span>Floor area (sq ft)</span><input type="number" class="fee-sqft" min="0" step="any" placeholder="e.g. 2,400" /></label>
             <label class="f"><span>Number of trades</span>
@@ -2975,7 +3519,6 @@ window.elSetLoading=function(btn,on,label){
   <div class="wrap">
     <div class="foot-top">
       <div class="foot-brand">
-        <a class="foot-logo" href="#home" aria-label="EstimatingLab — back to top"><img loading="eager" decoding="async" class="logo-mark" src="assets/estimatinglab-mark.png" alt="" width="328" height="328" /><span class="logo-word">Estimating<em>Lab</em><small>Smart Estimation. Bigger Possibilities.</small></span></a>
         <p>Cost estimates and material takeoffs for contractors, builders and GCs across the US.</p>
       </div>
       <div class="foot-top-cta">
@@ -3040,6 +3583,12 @@ window.elSetLoading=function(btn,on,label){
   </div>
 </footer>
 
+
+<!-- MOBILE STICKY CTA — phones only, appears after the hero -->
+<div class="mobile-cta" id="mobileCta">
+  <a class="btn" href="#quote">Get an Estimate</a>
+  <a class="btn ghost" href="tel:+15205981560">Call Us</a>
+</div>
 
 <!-- SERVICE DETAIL -->
 <div class="modal-overlay" id="serviceModal" role="dialog" aria-modal="true" aria-label="Service details">
@@ -4570,6 +5119,343 @@ window.elSetLoading=function(btn,on,label){
     });
   }
 
+})();
+</script>
+
+<script>
+/* Construction scenes — scroll-scrubbed, transform/opacity only.
+   One rAF loop, work only while a scene is on screen. With reduced
+   motion (or no scrolling) every scene rests in its finished state. */
+(function(){
+  "use strict";
+  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function clamp(v){return v<0?0:v>1?1:v;}
+  function seg(p,a,b){return clamp((p-a)/(b-a));}
+  function ease(t){return t*t*(3-2*t);}
+  function $(id){return document.getElementById(id);}
+
+  function setLine(el,x1,y1,x2,y2){
+    el.setAttribute('x1',x1.toFixed(1)); el.setAttribute('y1',y1.toFixed(1));
+    el.setAttribute('x2',x2.toFixed(1)); el.setAttribute('y2',y2.toFixed(1));
+  }
+  /* ---------- Tower, floor by floor ---------- */
+  var towerTrack=$('towerTrack'), floorsG=$('towerFloors'),
+      towerFoundation=$('towerFoundation'), towerEnvelope=$('towerEnvelope'),
+      towerRoof=$('towerRoof'), towerCrane=$('towerCrane'), towerJib=$('towerJib'),
+      towerCable=$('towerCable'), towerBeam=$('towerBeam'),
+      mastClip=$('towerMastClipRect'), towerBeacon=$('towerBeacon'),
+      towerFloorEl=$('towerFloor'), towerStageEl=$('towerStage'), towerBar=$('towerBar');
+  var FLOORS=14, FLOOR_H=34, TOWER_X=150, TOWER_W=240, GROUND_Y=578;
+  var floorEls=[], windowEls=[];
+  if(floorsG){
+    var NS='http://www.w3.org/2000/svg';
+    for(var i=0;i<FLOORS;i++){
+      var top=GROUND_Y-(i+1)*FLOOR_H;
+      var g=document.createElementNS(NS,'g');
+      var body=document.createElementNS(NS,'rect');
+      body.setAttribute('x',TOWER_X); body.setAttribute('y',top);
+      body.setAttribute('width',TOWER_W); body.setAttribute('height',FLOOR_H);
+      body.setAttribute('class','sc-fill-surface');
+      g.appendChild(body);
+      var slab=document.createElementNS(NS,'rect');
+      slab.setAttribute('x',TOWER_X-4); slab.setAttribute('y',top+FLOOR_H-5);
+      slab.setAttribute('width',TOWER_W+8); slab.setAttribute('height',5);
+      slab.setAttribute('class','sc-fill-steel2');
+      g.appendChild(slab);
+      [TOWER_X,TOWER_X+TOWER_W-7].forEach(function(cx){
+        var col=document.createElementNS(NS,'rect');
+        col.setAttribute('x',cx); col.setAttribute('y',top);
+        col.setAttribute('width',7); col.setAttribute('height',FLOOR_H);
+        col.setAttribute('class','sc-fill-steel2');
+        g.appendChild(col);
+      });
+      for(var w=0;w<5;w++){
+        var win=document.createElementNS(NS,'rect');
+        win.setAttribute('x',TOWER_X+22+w*44); win.setAttribute('y',top+8);
+        win.setAttribute('width',30); win.setAttribute('height',17);
+        win.setAttribute('rx',2); win.setAttribute('class','sc-fill-win');
+        g.appendChild(win);
+        windowEls.push({el:win,seed:((i*5+w)*37%100)/100});
+      }
+      floorsG.appendChild(g);
+      floorEls.push(g);
+    }
+  }
+  var heads=Array.prototype.slice.call(document.querySelectorAll('[data-stage-head]'));
+  var cards=Array.prototype.slice.call(document.querySelectorAll('[data-stage-card]'));
+  var STAGES=[
+    {from:0,to:.15,name:'Foundations'},
+    {from:.15,to:.62,name:'Frame'},
+    {from:.62,to:.84,name:'Envelope'},
+    {from:.84,to:1.01,name:'Fit-out'}
+  ];
+  function stageOpacity(p,s,idx){
+    var fade=.045, o=1;
+    if(idx>0) o=Math.min(o,seg(p,s.from,s.from+fade));
+    if(idx<STAGES.length-1) o=Math.min(o,1-seg(p,s.to-fade,s.to));
+    return clamp(o);
+  }
+  function renderTower(p){
+    if(!floorsG) return;
+    towerFoundation.setAttribute('opacity',ease(seg(p,0,.1)).toFixed(3));
+    towerFoundation.setAttribute('transform','translate(0 '+((1-ease(seg(p,0,.1)))*10).toFixed(1)+')');
+    for(var i=0;i<FLOORS;i++){
+      var fp=ease(seg(p,.15+i*.031,.15+i*.031+.055));
+      floorEls[i].setAttribute('opacity',fp.toFixed(3));
+      floorEls[i].setAttribute('transform','translate(0 '+((1-fp)*22).toFixed(1)+')');
+    }
+    var env=ease(seg(p,.62,.82));
+    towerEnvelope.setAttribute('opacity',env.toFixed(3));
+    var roof=ease(seg(p,.6,.68));
+    towerRoof.setAttribute('opacity',roof.toFixed(3));
+    towerRoof.setAttribute('transform','translate(0 '+((1-roof)*-14).toFixed(1)+')');
+    /* windows light up through fit-out, in a scattered order */
+    var lit=seg(p,.84,1);
+    for(var k=0;k<windowEls.length;k++){
+      var on=lit>windowEls[k].seed*.92;
+      windowEls[k].el.setAttribute('class',on?'sc-fill-lit':'sc-fill-win');
+    }
+    towerBeacon.setAttribute('opacity',seg(p,.9,.97).toFixed(3));
+    /* climbing crane: grows with the frame, leaves at the end */
+    var built=seg(p,.15,.62);
+    var craneTopY=GROUND_Y-30-built*(FLOORS*FLOOR_H-6);
+    var craneIn=ease(seg(p,.08,.16))*(1-ease(seg(p,.88,.985)));
+    towerCrane.setAttribute('opacity',craneIn.toFixed(3));
+    towerJib.setAttribute('transform','translate(0 '+craneTopY.toFixed(1)+')');
+    mastClip.setAttribute('y',(craneTopY-4).toFixed(1));
+    mastClip.setAttribute('height',(590-craneTopY+4).toFixed(1));
+    var beamY=craneTopY+64+Math.sin(p*22)*3;
+    setLine(towerCable,292,craneTopY+27,292,beamY-20);
+    towerBeam.setAttribute('transform','translate(292 '+beamY.toFixed(1)+') rotate('+(Math.sin(p*18)*1.6).toFixed(2)+')');
+    /* counter, stage label, progress */
+    var floorNum=Math.round(built*FLOORS);
+    var floorTxt='Floor '+(floorNum<10?'0':'')+floorNum+' / '+FLOORS;
+    if(towerFloorEl&&towerFloorEl.textContent!==floorTxt) towerFloorEl.textContent=floorTxt;
+    var active=0;
+    STAGES.forEach(function(s,idx){ if(p>=s.from) active=idx; });
+    if(towerStageEl&&towerStageEl.textContent!==STAGES[active].name) towerStageEl.textContent=STAGES[active].name;
+    if(towerBar) towerBar.style.transform='scaleX('+p.toFixed(4)+')';
+    heads.forEach(function(h,idx){
+      var o=stageOpacity(p,STAGES[idx],idx);
+      h.style.opacity=o.toFixed(3);
+      h.style.transform='translateY('+((1-o)*16).toFixed(1)+'px)';
+    });
+    cards.forEach(function(c,idx){
+      var o=stageOpacity(p,STAGES[idx],idx);
+      c.style.opacity=o.toFixed(3);
+      c.style.transform='translateX('+((1-o)*42).toFixed(1)+'px)';
+      c.style.pointerEvents=o>.5?'auto':'none';
+    });
+  }
+
+  /* ---------- Home cutaway: opens, then layers separate ---------- */
+  var cutTrack=$('cutTrack'), cutVisual=$('cutVisual'),
+      cutRoof=$('cutRoof'), cutUpper=$('cutUpper'), cutGround=$('cutGround'),
+      cutFoundation=$('cutFoundation'), cutFacade=$('cutFacade'),
+      cutStageNum=$('cutStageNum'), cutStageName=$('cutStageName');
+  var cutSvg=cutVisual?cutVisual.querySelector('svg'):null;
+  var towerSvg=document.querySelector('.tower-visual svg');
+  /* The house and tower SVGs are cropped in close at every width so
+     they fill their column instead of sitting small in empty sky with
+     a blank band above and below. cutVB mirrors the viewBox so trade
+     labels stay glued to the house. */
+  var cutVB={x:104,y:4,w:432,h:576};
+  function applyViewBoxes(){
+    if(cutSvg) cutSvg.setAttribute('viewBox',cutVB.x+' '+cutVB.y+' '+cutVB.w+' '+cutVB.h);
+    if(towerSvg) towerSvg.setAttribute('viewBox','64 20 472 620');
+  }
+  var cutHeads=Array.prototype.slice.call(document.querySelectorAll('[data-cut-head]'));
+  var cutLabels=Array.prototype.slice.call(document.querySelectorAll('.cut-label'));
+  var CUT_RANGES=[[0,.18],[.18,.46],[.46,1.01]];
+  var CUT_NAMES=['The closed home','Inside, trade by trade','Layer by layer'];
+  var CUT_OFFSETS={roof:-64,upper:-30,ground:12,foundation:46};
+  var TRADE_DETAIL={
+    roofing:['Roofing','Shingles or membrane, underlayment, flashing, vents and tear-off — measured by roof area and pitch from your drawings.'],
+    drywall:['Drywall','Board, finishing, corners and ceilings, counted room by room so nothing is missed between floors.'],
+    plumbing:['Plumbing','Fixtures, supply and drain piping and the water heater, counted from the plumbing plans.'],
+    framing:['Framing','Studs, joists, trusses and sheathing — a full lumber takeoff for walls, floors and roof.'],
+    electrical:['Electrical','Panel, circuits, outlets, switches and lighting fixtures, counted from the electrical plans.'],
+    finishes:['Finishes','Flooring, paint, trim, cabinets and counters — the visible layer, priced room by room.'],
+    concrete:['Concrete','Footings, slab, rebar and formwork, measured from the foundation plan.']
+  };
+  cutLabels.forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var d=TRADE_DETAIL[btn.getAttribute('data-trade')];
+      if(!d) return;
+      cutLabels.forEach(function(b){ b.setAttribute('aria-pressed',b===btn?'true':'false'); });
+      var t=$('cutDetailTitle'), x=$('cutDetailText');
+      if(t) t.textContent=d[0];
+      if(x) x.textContent=d[1];
+    });
+  });
+  function renderCut(p){
+    if(!cutRoof) return;
+    var open=ease(seg(p,.05,.4));
+    var sep=ease(seg(p,.46,.94));
+    cutRoof.setAttribute('transform','translate(0 '+(CUT_OFFSETS.roof*sep).toFixed(1)+')');
+    cutUpper.setAttribute('transform','translate(0 '+(CUT_OFFSETS.upper*sep).toFixed(1)+')');
+    cutGround.setAttribute('transform','translate(0 '+(CUT_OFFSETS.ground*sep).toFixed(1)+')');
+    cutFoundation.setAttribute('transform','translate(0 '+(CUT_OFFSETS.foundation*sep).toFixed(1)+')');
+    cutFacade.setAttribute('opacity',(1-open).toFixed(3));
+    cutFacade.setAttribute('transform','translate('+(-195*open).toFixed(1)+' '+(30*open).toFixed(1)+') rotate('+(-2.2*open).toFixed(2)+' 320 340)');
+    var labelO=ease(seg(p,.32,.46));
+    if(cutVisual){
+      var w=cutVisual.clientWidth, h=cutVisual.clientHeight;
+      var scale=Math.min(w/cutVB.w,h/cutVB.h);
+      var ox=(w-cutVB.w*scale)/2-cutVB.x*scale, oy=(h-cutVB.h*scale)/2-cutVB.y*scale;
+      cutLabels.forEach(function(btn){
+        var x=parseFloat(btn.getAttribute('data-x')), y=parseFloat(btn.getAttribute('data-y'));
+        var off=CUT_OFFSETS[btn.getAttribute('data-layer')]*sep;
+        btn.style.left=(ox+x*scale).toFixed(1)+'px';
+        btn.style.top=(oy+(y+off)*scale).toFixed(1)+'px';
+        btn.style.opacity=labelO.toFixed(3);
+        btn.style.pointerEvents=labelO>.5?'auto':'none';
+        btn.tabIndex=labelO>.5?0:-1;
+      });
+    }
+    var active=p<CUT_RANGES[1][0]?0:(p<CUT_RANGES[2][0]?1:2);
+    var num='0'+(active+1);
+    if(cutStageNum&&cutStageNum.textContent!==num) cutStageNum.textContent=num;
+    if(cutStageName&&cutStageName.textContent!==CUT_NAMES[active]) cutStageName.textContent=CUT_NAMES[active];
+    cutHeads.forEach(function(hd,idx){
+      var r=CUT_RANGES[idx], fade=.05, o=1;
+      if(idx>0) o=Math.min(o,seg(p,r[0],r[0]+fade));
+      if(idx<CUT_RANGES.length-1) o=Math.min(o,1-seg(p,r[1]-fade,r[1]));
+      o=clamp(o);
+      hd.style.opacity=o.toFixed(3);
+      hd.style.transform='translateY('+((1-o)*16).toFixed(1)+'px)';
+    });
+  }
+
+  /* ---------- Process cards slide sideways ---------- */
+  var processTrack=$('processTrack'), processStrip=$('processStrip'),
+      processBar=$('processBar'), processCount=$('processCount');
+  function renderProcess(p){
+    if(!processStrip) return;
+    var view=processStrip.parentElement;
+    var dist=Math.max(0,processStrip.scrollWidth-(view?view.clientWidth:0));
+    var slide=ease(seg(p,.02,.96));
+    processStrip.style.transform='translateX('+(-dist*slide).toFixed(1)+'px)';
+    if(processBar) processBar.style.transform='scaleX('+p.toFixed(4)+')';
+    var step=1+Math.round(p*2);
+    var txt='Step '+step+' / 3';
+    if(processCount&&processCount.textContent!==txt) processCount.textContent=txt;
+  }
+
+  /* ---------- Scene engine ----------
+     Wide screens: pinned stages scrubbed by scroll, as before.
+     Narrow screens (<=900px): stages are not pinned and tracks take
+     only their content height (see the CSS), so there is no blank
+     track to scroll through; each animation instead plays once,
+     smoothly, when its scene scrolls into view, then rests finished
+     with its labels/cards usable. */
+  var narrowMq=window.matchMedia?window.matchMedia('(max-width: 900px)'):null;
+  function isNarrow(){ return narrowMq?narrowMq.matches:window.innerWidth<=900; }
+  var scenes=[];
+  if(towerTrack) scenes.push({track:towerTrack,render:renderTower,last:-1,p:0,dur:3000,trigger:.45,done:false,playing:false});
+  if(cutTrack) scenes.push({track:cutTrack,render:renderCut,last:-1,p:0,dur:2600,trigger:.7,done:false,playing:false});
+  if(processTrack) scenes.push({track:processTrack,render:renderProcess,last:-1,p:0,dur:1,trigger:.88,done:false,playing:false});
+  function progressOf(track){
+    var r=track.getBoundingClientRect();
+    var stage=track.querySelector('.scene-stage');
+    var stageH=stage?stage.offsetHeight:window.innerHeight;
+    var topOffset=stage?(parseFloat(window.getComputedStyle(stage).top)||0):0;
+    var span=r.height-stageH;
+    if(span<=0||r.height===0) return null;
+    if(r.bottom<0||r.top>window.innerHeight) return null;
+    return clamp((topOffset-r.top)/span);
+  }
+  var ticking=false;
+  function update(){
+    ticking=false;
+    if(isNarrow()) return;
+    scenes.forEach(function(s){
+      if(s.playOnce) return;
+      var p=reduced?1:progressOf(s.track);
+      if(p===null) return;
+      if(Math.abs(p-s.last)<.0004) return;
+      s.last=p; s.p=p; s.render(p);
+    });
+  }
+  function requestUpdate(){
+    if(ticking) return;
+    ticking=true;
+    if(window.requestAnimationFrame) requestAnimationFrame(update);
+    else update();
+  }
+  function playScene(s){
+    if(s.done||s.playing) return;
+    if(s.dur<=1||!window.requestAnimationFrame){ s.p=1; s.last=1; s.done=true; s.render(1); return; }
+    s.playing=true;
+    var from=s.p||0, start=null;
+    function frame(ts){
+      if(start===null) start=ts;
+      var t=clamp((ts-start)/s.dur);
+      s.p=from+(1-from)*t; s.last=s.p; s.render(s.p);
+      if(t<1&&(isNarrow()||s.playOnce)){ requestAnimationFrame(frame); }
+      else{ s.playing=false; if(t>=1) s.done=true; }
+    }
+    requestAnimationFrame(frame);
+  }
+  function checkNarrowScenes(){
+    if(reduced) return;
+    scenes.forEach(function(s){
+      if(!isNarrow()&&!s.playOnce) return;
+      if(s.done||s.playing) return;
+      var r=s.track.getBoundingClientRect();
+      if(r.height===0) return;
+      if(r.bottom<0){ s.p=1; s.last=1; s.done=true; s.render(1); }
+      else if(r.top<window.innerHeight*(s.trigger||.88)) playScene(s);
+    });
+  }
+  applyViewBoxes();
+  if(reduced){
+    scenes.forEach(function(s){ s.p=1; s.last=1; s.done=true; s.render(1); });
+  }else{
+    scenes.forEach(function(s){ s.render(0); });
+    if('IntersectionObserver' in window){
+      scenes.forEach(function(s){
+        var io=new IntersectionObserver(function(entries){
+          if(!isNarrow()&&!s.playOnce) return;
+          if(entries[0].isIntersecting) playScene(s);
+        },{rootMargin:'0px 0px -'+Math.round((1-(s.trigger||.88))*100)+'% 0px',threshold:.01});
+        io.observe(s.track);
+      });
+    }
+    window.addEventListener('scroll',function(){ requestUpdate(); checkNarrowScenes(); },{passive:true});
+    checkNarrowScenes();
+    update();
+  }
+  window.addEventListener('resize',function(){
+    applyViewBoxes();
+    scenes.forEach(function(s){ s.last=-1; if(reduced||isNarrow()||s.playOnce) s.render(s.p); });
+    checkNarrowScenes();
+    requestUpdate();
+  });
+  window.addEventListener('hashchange',function(){
+    scenes.forEach(function(s){ s.last=-1; });
+    setTimeout(function(){ checkNarrowScenes(); requestUpdate(); },70);
+  });
+
+  /* ---------- Mobile sticky CTA ---------- */
+  var mobileCta=$('mobileCta'), footer=document.querySelector('footer.site');
+  if(mobileCta){
+    var footerVisible=false;
+    function ctaUpdate(){
+      var page=document.querySelector('.page.active');
+      var name=page?page.getAttribute('data-page'):'home';
+      var show=(window.scrollY||0)>560&&!footerVisible&&name!=='quote'&&name!=='contact';
+      mobileCta.classList.toggle('show',show);
+    }
+    if('IntersectionObserver' in window&&footer){
+      new IntersectionObserver(function(entries){
+        footerVisible=entries[0].isIntersecting; ctaUpdate();
+      },{rootMargin:'0px 0px -40px 0px'}).observe(footer);
+    }
+    window.addEventListener('scroll',ctaUpdate,{passive:true});
+    window.addEventListener('hashchange',function(){ setTimeout(ctaUpdate,60); });
+    ctaUpdate();
+  }
 })();
 </script>
 
